@@ -2,12 +2,16 @@ import psycopg2
 import pandas as pd
 from sqlalchemy import create_engine
 import urllib.parse
+import os
+from dotenv import load_dotenv
 
-dbname="psychometry"
-user="postgres"
-password="Praharsh@2004"
-host="localhost"
-port="5432"
+load_dotenv()
+
+dbname = os.environ.get("POSTGRES_DB")
+user = os.environ.get("POSTGRES_USER")
+password = os.environ.get("POSTGRES_PASSWORD")
+host = os.environ.get("POSTGRES_HOST")
+port = os.environ.get("POSTGRES_PORT")
 
 password_encoded = urllib.parse.quote_plus(password)
 
@@ -26,7 +30,7 @@ def career_choice(id):
 
     df= pd.read_sql(query, engine, params=(id,))
 
-    return df
-
-print(fetch_data(2))
-print(career_choice(2))
+    if not df.empty:
+        return df['career_choice'].iloc[0]
+    else:
+        return None
