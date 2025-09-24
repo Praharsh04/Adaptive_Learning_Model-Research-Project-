@@ -1,0 +1,49 @@
+Multi-Objective Classification Model Evaluation Report
+==================================================
+
+Exact Match Ratio (Subset Accuracy): 0.3220
+This metric measures the percentage of samples for which all predicted labels match the true labels exactly.
+
+--------------------------------------------------
+
+Target 1: Persona Classification
+------------------------------
+Classification Report:
+                  precision    recall  f1-score   support
+
+      disengaged       0.96      0.97      0.96       357
+fast_error_prone       0.98      0.96      0.97       448
+  hint_dependent       1.00      1.00      1.00       398
+   overconfident       1.00      1.00      1.00       343
+    slow_careful       1.00      1.00      1.00       454
+
+        accuracy                           0.99      2000
+       macro avg       0.99      0.99      0.99      2000
+    weighted avg       0.99      0.99      0.99      2000
+
+Confusion Matrix:
+                  disengaged  fast_error_prone  hint_dependent  overconfident  slow_careful
+disengaged               347                10               0              0             0
+fast_error_prone          16               432               0              0             0
+hint_dependent             0                 0             397              1             0
+overconfident              0                 0               0            343             0
+slow_careful               0                 0               0              0           454
+
+Target 2: Session Length Preference Classification
+--------------------------------------------------
+Classification Report:
+              precision    recall  f1-score   support
+
+        long       0.31      0.31      0.31       667
+      medium       0.34      0.35      0.35       702
+       short       0.32      0.31      0.32       631
+
+    accuracy                           0.32      2000
+   macro avg       0.32      0.32      0.32      2000
+weighted avg       0.32      0.32      0.32      2000
+
+Confusion Matrix:
+        long  medium  short
+long     205     257    205
+medium   242     248    212
+short    221     214    196
